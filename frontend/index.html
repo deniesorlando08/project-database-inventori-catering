@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard sederhana inventori bahan baku catering">
+  <title>Inventori Catering | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">IC</div>
+        <div><strong>Inventori Catering</strong><small>Manajemen bahan baku</small></div>
+      </div>
+      <div class="menu-label">MENU UTAMA</div>
+      <nav class="navigation" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#bahan"><span>▤</span> Data Bahan Baku</a>
+        <a class="nav-link" href="#transaksi"><span>⇄</span> Transaksi Stok</a>
+        <a class="nav-link" href="#laporan"><span>▥</span> Laporan</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon">✓</span>
+        <strong>Catatan persediaan</strong>
+        <p>Periksa bahan yang mencapai batas stok minimum sebelum memulai produksi.</p>
+      </div>
+      <div class="sidebar-footer">Collaborative Computing<br>Database Inventori Catering</div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Halaman <span>/</span> <strong>Dashboard</strong></div>
+        <div class="user-chip"><div class="avatar">A</div><div><strong>Admin Catering</strong><small>Administrator</small></div></div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">RINGKASAN INVENTORI</p>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Pantau ketersediaan bahan baku catering dalam satu halaman.</p>
+        </div>
+        <div class="date-label" id="todayLabel">Memuat tanggal...</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Ringkasan stok">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total Jenis Bahan</span><span class="stat-icon blue">▤</span></div>
+          <strong class="stat-value" id="totalItems">6</strong>
+          <small>Seluruh bahan terdaftar</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Kategori Bahan</span><span class="stat-icon purple">▦</span></div>
+          <strong class="stat-value" id="totalCategories">2</strong>
+          <small>Bahan kering dan bahan basah</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Stok Menipis</span><span class="stat-icon orange">!</span></div>
+          <strong class="stat-value" id="lowStock">2</strong>
+          <small>Perlu segera diperiksa</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Total Transaksi</span><span class="stat-icon green">⇄</span></div>
+          <strong class="stat-value" id="totalTransactions">0</strong>
+          <small>Contoh tampilan data lokal</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel inventory-panel" id="bahan">
+          <div class="panel-heading">
+            <div><h2>Daftar Bahan Baku</h2><p>Contoh data persediaan catering</p></div>
+            <button class="button button-primary" id="addButton">+ Tambah Bahan</button>
+          </div>
+          <div class="toolbar">
+            <input id="searchInput" type="search" placeholder="Cari nama atau kode bahan..." aria-label="Cari bahan">
+            <select id="categoryFilter" aria-label="Filter kategori">
+              <option value="">Semua kategori</option>
+              <option value="Bahan Kering">Bahan Kering</option>
+              <option value="Bahan Basah">Bahan Basah</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>KODE</th><th>NAMA BAHAN</th><th>KATEGORI</th><th>STOK</th><th>STATUS</th></tr></thead>
+              <tbody id="inventoryTable"></tbody>
+            </table>
+          </div>
+          <p class="table-footnote">Data ini merupakan data contoh di browser, belum terhubung ke MySQL/phpMyAdmin.</p>
+        </article>
+
+        <article class="panel transaction-panel" id="transaksi">
+          <div class="panel-heading"><div><h2>Transaksi Terbaru</h2><p>Contoh aktivitas persediaan</p></div></div>
+          <div class="transaction-list" id="transactionList"></div>
+          <div class="transaction-form">
+            <h3>Simulasi transaksi stok</h3>
+            <label for="itemSelect">Bahan baku</label>
+            <select id="itemSelect"></select>
+            <label for="quantityInput">Jumlah</label>
+            <input id="quantityInput" type="number" min="1" placeholder="Masukkan jumlah">
+            <div class="form-actions">
+              <button class="button button-light" id="stockIn">Stok Masuk</button>
+              <button class="button button-danger" id="stockOut">Stok Keluar</button>
+            </div>
+            <p class="form-message" id="formMessage" role="status"></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel report-panel" id="laporan">
+        <div class="panel-heading"><div><h2>Informasi Sistem</h2><p>Ringkasan rancangan database kelompok</p></div></div>
+        <div class="info-grid">
+          <div><span>DBMS</span><strong>MySQL</strong></div>
+          <div><span>Pengelola database</span><strong>phpMyAdmin</strong></div>
+          <div><span>Nama database</span><strong>db_inventori_catering</strong></div>
+          <div><span>Tabel inti</span><strong>5 tabel relasional</strong></div>
+        </div>
+      </section>
+      <footer class="footer">© 2026 Database Inventori Catering · Denies, Zirlly, dan Farhan</footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <form class="modal" id="itemForm">
+      <div class="modal-heading"><div><h2>Tambah Bahan Baku</h2><p>Tambahkan data contoh ke tampilan dashboard.</p></div><button type="button" class="close-button" id="closeModal" aria-label="Tutup">×</button></div>
+      <label for="newCode">Kode bahan</label><input id="newCode" required maxlength="30" placeholder="Contoh: BK004">
+      <label for="newName">Nama bahan</label><input id="newName" required maxlength="120" placeholder="Nama bahan baku">
+      <label for="newCategory">Kategori</label><select id="newCategory"><option>Bahan Kering</option><option>Bahan Basah</option></select>
+      <label for="newUnit">Satuan</label><input id="newUnit" required placeholder="KG / BUTIR / LITER">
+      <label for="newStock">Stok awal</label><input id="newStock" type="number" min="0" required>
+      <label for="newMinimum">Stok minimum</label><input id="newMinimum" type="number" min="0" required>
+      <div class="form-actions"><button type="button" class="button button-light" id="cancelModal">Batal</button><button class="button button-primary" type="submit">Simpan</button></div>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
