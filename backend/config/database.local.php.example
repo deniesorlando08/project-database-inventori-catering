@@ -1,0 +1,10 @@
+<?php
+// Salin file ini menjadi database.local.php, lalu sesuaikan dengan MySQL lokal.
+// database.local.php sudah diabaikan oleh Git agar password tidak ikut terunggah.
+return [
+    'host' => '127.0.0.1',
+    'port' => '3306',
+    'name' => 'db_inventori_catering',
+    'user' => 'root',
+    'pass' => '',
+];
