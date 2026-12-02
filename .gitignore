@@ -1,0 +1,11 @@
+# Local/private database credentials
+backend/config/database.local.php
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local logs
+*.log
