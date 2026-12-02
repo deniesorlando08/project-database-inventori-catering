@@ -20,7 +20,7 @@ function renderInventory(){
   $("totalItems").textContent=inventory.length;
   $("totalCategories").textContent=new Set(inventory.map(x=>x.category)).size;
   $("lowStock").textContent=inventory.filter(x=>x.stock<=x.min).length;
-  $("todayTransactions").textContent=transactions.length;
+  $("totalTransactions").textContent=transactions.length;
   $("itemSelect").innerHTML=inventory.map((x,i)=>`<option value="${i}">${x.name} — stok ${x.stock} ${x.unit}</option>`).join("");
 }
 function renderTransactions(){
