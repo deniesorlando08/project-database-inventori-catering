@@ -35,10 +35,22 @@ function read_json(): array
     return $data;
 }
 
+function text_length(string $value): int
+{
+    return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
+}
+
+function text_slice(string $value, int $start, int $length): string
+{
+    return function_exists('mb_substr')
+        ? mb_substr($value, $start, $length, 'UTF-8')
+        : substr($value, $start, $length);
+}
+
 function required_string(array $data, string $key, int $maxLength): string
 {
     $value = trim((string)($data[$key] ?? ''));
-    if ($value === '' || mb_strlen($value) > $maxLength) {
+    if ($value === '' || text_length($value) > $maxLength) {
         fail("Kolom {$key} wajib diisi (maksimal {$maxLength} karakter).", 422);
     }
     return $value;
@@ -223,7 +235,7 @@ try {
         $ingredientId = required_int($input, 'id_bahan', 1);
         $quantity = required_int($input, 'jumlah', 1);
         $note = trim((string)($input['keterangan'] ?? ''));
-        $note = $note === '' ? null : mb_substr($note, 0, 255);
+        $note = $note === '' ? null : text_slice($note, 0, 255);
 
         $pdo->beginTransaction();
 
